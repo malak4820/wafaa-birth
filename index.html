@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>عيد ميلاد سعيد يا صاحبتي! 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-1: #ffe4ec;
+      --pink-2: #ffb3c6;
+      --pink-3: #ff8fab;
+      --pink-4: #fb6f92;
+      --pink-5: #e05780;
+      --red-2: #ff5d8f;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, var(--pink-1) 0%, var(--pink-2) 50%, var(--pink-3) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+    .hearts-container {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .heart {
+      position: absolute; font-size: 20px;
+      animation: floatUp linear infinite; opacity: 0.6;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+    .hero {
+      position: relative; z-index: 1;
+      text-align: center; padding: 40px 20px 20px;
+    }
+    .hero h1 {
+      font-size: 2.8rem; font-weight: 900;
+      color: var(--pink-5);
+      text-shadow: 2px 2px 0px var(--pink-1), 4px 4px 10px rgba(224,87,128,0.3);
+      margin-bottom: 8px; animation: bounceIn 1s ease;
+    }
+    .hero .subtitle {
+      font-size: 1.3rem; color: var(--pink-5); opacity: 0.85;
+      font-weight: 700; animation: fadeInUp 1s ease 0.3s both;
+    }
+    .hero .date-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink-4), var(--red-2));
+      color: white; padding: 8px 24px; border-radius: 50px;
+      font-size: 1.1rem; font-weight: 700; margin-top: 12px;
+      box-shadow: 0 4px 15px rgba(251,111,146,0.4);
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .cards-wrapper {
+      position: relative; z-index: 1;
+      padding: 20px; max-width: 500px; margin: 0 auto;
+    }
+    .card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 24px; padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 32px rgba(224,87,128,0.15);
+      border: 2px solid rgba(255,179,198,0.3);
+      transform: translateY(40px); opacity: 0;
+      animation: slideUp 0.7s ease forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 12px 40px rgba(224,87,128,0.25);
+    }
+    .card:nth-child(1) { animation-delay: 0.2s; }
+    .card:nth-child(2) { animation-delay: 0.4s; }
+    .card:nth-child(3) { animation-delay: 0.6s; }
+    .card:nth-child(4) { animation-delay: 0.8s; }
+    .card:nth-child(5) { animation-delay: 1.0s; }
+    .card:nth-child(6) { animation-delay: 1.2s; }
+    @keyframes slideUp {
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .card-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card-icon {
+      width: 48px; height: 48px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, var(--pink-3), var(--pink-4));
+      box-shadow: 0 4px 12px rgba(251,111,146,0.3);
+    }
+    .card-title {
+      font-size: 1.2rem; font-weight: 900; color: var(--pink-5);
+    }
+    .card-body {
+      font-size: 1.05rem; color: #5a3d4a;
+      line-height: 1.8; font-weight: 500;
+    }
+    .card-body .highlight {
+      color: var(--pink-5); font-weight: 700;
+    }
+    .age-banner {
+      background: linear-gradient(135deg, var(--pink-4), var(--red-2));
+      color: white; text-align: center;
+      padding: 30px 20px; border-radius: 24px;
+      margin: 20px auto; max-width: 500px;
+      position: relative; z-index: 1;
+      box-shadow: 0 8px 32px rgba(251,111,146,0.3);
+      animation: fadeInUp 1s ease 0.7s both;
+    }
+    .age-banner .age-number {
+      font-size: 4rem; font-weight: 900;
+      text-shadow: 2px 2px 0px rgba(0,0,0,0.1); line-height: 1;
+    }
+    .age-banner .age-label {
+      font-size: 1.3rem; font-weight: 700; margin-top: 8px;
+    }
+    .age-banner .age-date {
+      font-size: 1rem; opacity: 0.9; margin-top: 4px;
+    }
+    .sparkle-btn {
+      display: block; width: 90%; max-width: 400px;
+      margin: 24px auto 40px; padding: 16px 32px;
+      background: linear-gradient(135deg, var(--pink-4), var(--red-2));
+      color: white; border: none; border-radius: 50px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.3rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(251,111,146,0.4);
+      transition: all 0.3s ease;
+      position: relative; z-index: 1;
+      animation: fadeInUp 1s ease 1.4s both;
+    }
+    .sparkle-btn:active { transform: scale(0.96); }
+    .sparkle-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(251,111,146,0.5);
+    }
+    #confetti-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 999;
+    }
+    .footer {
+      text-align: center; padding: 20px;
+      color: var(--pink-5); font-size: 0.95rem;
+      font-weight: 600; opacity: 0.7;
+      position: relative; z-index: 1;
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero .subtitle { font-size: 1.1rem; }
+      .age-banner .age-number { font-size: 3.2rem; }
+      .card { padding: 18px; }
+      .card-body { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-container" id="hearts"></div>
+
+  <div class="hero">
+    <h1>🎂 كل سنة وإنتِ طيبة يا صاحبتي! 🎂</h1>
+    <div class="subtitle">اليوم مش يوم عادي.. اليوم يوم ميلاد أغلى صاحبة!</div>
+    <div class="date-badge">📅 9 يوليو 2007 &nbsp;•&nbsp; عيد ميلاد سعيد</div>
+  </div>
+
+  <div class="age-banner">
+    <div class="age-number">19</div>
+    <div class="age-label">سنة من الجمال والطيبة</div>
+    <div class="age-date">9 / 7 / 2007</div>
+  </div>
+
+  <div class="cards-wrapper">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">💕</div>
+        <div class="card-title">الصحبة الحلوة</div>
+      </div>
+      <div class="card-body">
+        الصحبة مش بس حد نتكلم معاه، الصحبة هي اللي تبقي جنبك في كل لحظة حلوة وصعبة. وأنا فخوره إني عندي صاحبة زيكِ، <span class="highlight">صاحبة بتفهم من غير كلام</span>، وبتضحك معايا على أهبل حاجة، وبتعرف تخليني أحس إني مش لوحدي أبداً.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">✨</div>
+        <div class="card-title">19 سنة من النور</div>
+      </div>
+      <div class="card-body">
+        النهارده بقيتِ <span class="highlight">19 سنة</span>! 19 سنة مليانة طيبة وقلب أبيض وروح جميلة. ربنا يخليكِ لينا ويحميكِ ويكمل أيامك كلها فرح وسعادة. كل سنة وإنتِ أجمل حاجة حصلتلي في حياتي.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🌸</div>
+        <div class="card-title">ذكرياتنا مع بعض</div>
+      </div>
+      <div class="card-body">
+        من أول يوم تعارفنا لحد النهارده، كل لحظة عدت معاكِ بقت ذكرى حلوة. ضحكنا، زعلنا، اتخانقنا ورجعنا، بس في الآخر <span class="highlight">إحنا لسه مع بعض</span> ولحد ما نكبر مع بعض. الصحبة الحقيقية مش اللي بتبقي يومين، دي اللي بتفضل سنين.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🎁</div>
+        <div class="card-title">هدايا الدنيا كلها</div>
+      </div>
+      <div class="card-body">
+        لو جمعت كل هدايا الدنيا، مش هتساوي صحبة زيكِ. <span class="highlight">أنتِ نعمة من ربنا</span>، وكل يوم بشكر ربنا إني عرفتكِ. ربنا يديمكِ في حياتي ويخليكِ ليا دايماً يا أغلى صاحبة في الدنيا.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🌟</div>
+        <div class="card-title">أمنية ليكِ</div>
+      </div>
+      <div class="card-body">
+        يارب السنة دي تكون <span class="highlight">أحلى سنة في حياتكِ</span>، تتحققي فيها كل أحلامكِ، وتعدي فيها كل صعوباتكِ بسهولة. يارب تفضلي دايماً مبتسمة، وقلبكِ يفضل نقي زي ما هو، وعيونكِ تفضل بتضحك زي ما بنحبها.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">💖</div>
+        <div class="card-title">من قلبي لقلبكِ</div>
+      </div>
+      <div class="card-body">
+        مش عارفة أقولكِ إيه تاني غير إني <span class="highlight">بحبكِ أوي</span>، وبقدركِ أوي، وبشكر ربنا كل يوم إني عندي صاحبة زيكِ. كل سنة وإنتِ طيبة يا أحلى صاحبة في الدنيا كلها! 🎉🎂
+      </div>
+    </div>
+  </div>
+
+  <button class="sparkle-btn" onclick="celebrate()">🎊 اضغطي هنا عشان نحتفل سوا! 🎊</button>
+
+  <div class="footer">مع كل حب ❤️ من صاحبتكِ</div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    // Floating hearts
+    const heartsContainer = document.getElementById('hearts');
+    const heartEmojis = ['💗', '💖', '💕', '💓', '💝', '🌸', '✨'];
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (Math.random() * 16 + 14) + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    for (let i = 0; i < 15; i++) createHeart();
+    setInterval(createHeart, 1200);
+
+    // Confetti
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId;
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    const colors = ['#ff8fab', '#fb6f92', '#e05780', '#ffccd5', '#ffd700', '#ffb3c6', '#ff5d8f'];
+    function createParticle(x, y) {
+      return {
+        x, y,
+        vx: (Math.random() - 0.5) * 12,
+        vy: (Math.random() - 1) * 12 - 4,
+        size: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 10,
+        life: 1,
+        decay: Math.random() * 0.015 + 0.008
+      };
+    }
+    function celebrate() {
+      for (let i = 0; i < 120; i++) {
+        particles.push(createParticle(canvas.width / 2, canvas.height / 2));
+      }
+      if (!animationId) animateConfetti();
+    }
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => {
+        p.x += p.vx; p.y += p.vy;
+        p.vy += 0.25;
+        p.rotation += p.rotationSpeed;
+        p.life -= p.decay;
+        if (p.life <= 0) return false;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+        return true;
+      });
+      if (particles.length > 0) {
+        animationId = requestAnimationFrame(animateConfetti);
+      } else {
+        animationId = null;
+      }
+    }
+    setTimeout(celebrate, 1500);
+  </script>
+</body>
+</html>
